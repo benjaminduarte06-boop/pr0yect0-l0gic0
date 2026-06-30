@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Asignación Motos{% endblock %}
+
+{% block content %}
+
+<h3>Asignaciones Motorista - Moto</h3>
+<hr>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Nueva Asignación</div>
+            <div class="card-body">
+                <form method="POST">
+                    <input type="hidden" name="action" value="asignar">
+                    <div class="mb-3">
+                        <label>Motorista</label>
+                        <select name="motorista_id" class="form-select searchable-select" required>
+                            <option value="">Seleccione motorista...</option>
+                            {% for m in motoristas %}
+                                <option value="{{ m.id }}">
+                                    {{ m.nombre }} 
+                                    [{{ m.licencia_conducir }}] 
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Moto Disponible</label>
+                        <select name="moto_id" class="form-select searchable-select" required>
+                            <option value="">Seleccione motocicleta...</option>
+                            {% for moto in motos %}
+                                <option value="{{ moto.id }}">{{ moto.patente }} - {{ moto.marca }} {{ moto.modelo }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Asignar Moto</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Asignaciones Actuales</h4>
+
+<!-- Formulario de búsqueda -->
+<div class="row mb-3">
+    <div class="col-12 col-md-8 col-lg-6">
+        <form method="GET" class="d-flex gap-2">
+            <input type="text" name="q" class="form-control form-control-sm" 
+                placeholder="Motorista o Patente..." 
+                value="{{ search_query if search_query }}">
+            <button type="submit" class="btn btn-primary btn-sm">
+                <i class="fas fa-search"></i> Buscar
+            </button>
+            {% if search_query %}
+                <a href="{{ url_for(request.endpoint) }}" class="btn btn-secondary btn-sm">Limpiar</a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive table-responsive-top">
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Motorista</th>
+            <th>Moto</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for a in asignaciones %}
+        <tr>
+            <td>{{ a.nombre }}</td>
+            <td>{{ a.moto.patente }} ({{ a.moto.marca }})</td>
+            <td class="text-nowrap">
+                <form method="POST" onsubmit="return confirm('¿Desvincular esta moto?')">
+                    <input type="hidden" name="action" value="desvincular">
+                    <input type="hidden" name="motorista_id" value="{{ a.id }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Desvincular</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<!-- Controles de Paginación -->
+<nav aria-label="Navegación de tabla">
+    <ul class="pagination pagination-sm justify-content-center mt-3">
+        {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+            {% if page_num %}
+                <li class="page-item {% if pagination.page == page_num %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for(request.endpoint, page=page_num, q=search_query) }}">
+                        {{ page_num }}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</nav>
+{% endblock %}

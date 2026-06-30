@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+
+{% block title %}Reportes Logísticos{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h3><i class="fas fa-chart-bar"></i> Centro de Reportes Logísticos</h3>
+        <span class="text-muted">Control Interno de Farmacias</span>
+    </div>
+    <hr>
+
+    <!-- Tarjetas de Estadísticas -->
+    <div class="row g-3 mb-4 text-center row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 justify-content-center">
+        <div class="col">
+            <div class="card border-0 shadow-sm h-100 bg-primary bg-opacity-10 py-2">
+                <div class="card-body">
+                    <div class="text-primary mb-2"><i class="fas fa-shipping-fast fa-2x"></i></div>
+                    <h6 class="text-primary fw-bold text-uppercase small mb-1">Total Despachos</h6>
+                    <h3 class="mb-0 fw-bold">{{ total_despachos }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card border-0 shadow-sm h-100 bg-warning bg-opacity-10 py-2">
+                <div class="card-body">
+                    <div class="text-warning mb-2"><i class="fas fa-clock fa-2x"></i></div>
+                    <h6 class="text-warning fw-bold text-uppercase small mb-1">Pendientes</h6>
+                    <h3 class="mb-0 fw-bold">{{ pendientes }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card border-0 shadow-sm h-100 bg-success bg-opacity-10 py-2">
+                <div class="card-body">
+                    <div class="text-success mb-2"><i class="fas fa-check-circle fa-2x"></i></div>
+                    <h6 class="text-success fw-bold text-uppercase small mb-1">Entregados</h6>
+                    <h3 class="mb-0 fw-bold">{{ entregados }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card border-0 shadow-sm h-100 bg-danger bg-opacity-10 py-2">
+                <div class="card-body">
+                    <div class="text-danger mb-2"><i class="fas fa-times-circle fa-2x"></i></div>
+                    <h6 class="text-danger fw-bold text-uppercase small mb-1">Anulados</h6>
+                    <h3 class="mb-0 fw-bold">{{ anulados }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card border-0 shadow-sm h-100 bg-dark bg-opacity-10 py-2">
+                <div class="card-body">
+                    <div class="text-dark mb-2"><i class="fas fa-users-cog fa-2x"></i></div>
+                    <h6 class="text-dark fw-bold text-uppercase small mb-1">Flota / Staff</h6>
+                    <div class="d-flex justify-content-center gap-3">
+                        <div>
+                            <span class="d-block fw-bold fs-4">{{ total_motoristas }}</span>
+                            <span class="text-muted" style="font-size: 0.7rem;">Pers.</span>
+                        </div>
+                        <div class="vr"></div>
+                        <div>
+                            <span class="d-block fw-bold fs-4">{{ total_motos }}</span>
+                            <span class="text-muted" style="font-size: 0.7rem;">Veh.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Botones de Acción -->
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-dark text-white">Generar Exportación</div>
+                <div class="card-body">
+                    <h6 class="card-title mb-3">Reportes por Periodo (Despachos)</h6>
+                    
+                    <!-- Reporte Diario -->
+                    <form action="{{ url_for('routes.descargar_reporte', tipo='despachos') }}" method="GET" class="mb-3">
+                        <label class="form-label small">Diario</label>
+                        <div class="input-group input-group-sm">
+                            <input type="date" name="fecha" class="form-control" required>
+                            <button class="btn btn-success" type="submit">Bajar</button>
+                        </div>
+                    </form>
+
+                    <!-- Reporte Mensual -->
+                    <form action="{{ url_for('routes.descargar_reporte', tipo='despachos') }}" method="GET" class="mb-3">
+                        <label class="form-label small">Mensual</label>
+                        <div class="input-group input-group-sm">
+                            <select name="mes" class="form-select" required>
+                                <option value="">Mes...</option>
+                                {% for m in range(1, 13) %}
+                                <option value="{{ m }}">{{ m }}</option>
+                                {% endfor %}
+                            </select>
+                            <input type="number" name="anio" class="form-control" placeholder="Año" required min="2020" max="2030" value="2024">
+                            <button class="btn btn-success" type="submit">Bajar</button>
+                        </div>
+                    </form>
+
+                    <!-- Reporte Anual -->
+                    <form action="{{ url_for('routes.descargar_reporte', tipo='despachos') }}" method="GET" class="mb-4">
+                        <label class="form-label small">Anual</label>
+                        <div class="input-group input-group-sm">
+                            <input type="number" name="anio" class="form-control" placeholder="Año" required min="2020" max="2030" value="2024">
+                            <button class="btn btn-success" type="submit">Bajar</button>
+                        </div>
+                    </form>
+
+                    <hr>
+                    
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('routes.descargar_reporte', tipo='despachos') }}" class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-file-excel"></i> Histórico Total Despachos
+                        </a>
+                        <a href="{{ url_for('routes.descargar_reporte', tipo='motoristas') }}" class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-file-excel"></i> Excel de Personal
+                        </a>
+                        <a href="{{ url_for('routes.descargar_reporte', tipo='motos') }}" class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-file-excel"></i> Excel de Motos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial de Auditoría -->
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Historial de Auditoría</span>
+                    <form method="GET" class="d-flex gap-1 align-items-center">
+                        <input type="date" name="d" class="form-control form-control-sm" 
+                               style="width: auto;" value="{{ date_query if date_query }}">
+                        <input type="text" name="q" class="form-control form-control-sm" 
+                               placeholder="Buscar título..." value="{{ search_query if search_query }}">
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        {% if search_query or date_query %}
+                            <a href="{{ url_for('routes.reportes') }}" class="btn btn-secondary btn-sm"><i class="fas fa-times"></i></a>
+                        {% endif %}
+                    </form>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive table-responsive-top">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Título</th>
+                                <th>Tipo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in reportes %}
+                            <tr>
+                                <td>{{ r.fecha_creacion.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>{{ r.titulo }}</td>
+                                <td><span class="badge bg-info text-dark">{{ r.tipo }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="3" class="text-center py-3">No hay registros de descargas</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    </div>
+
+                    <!-- Controles de Paginación -->
+                    <nav aria-label="Navegación de tabla" class="pb-2">
+                        <ul class="pagination pagination-sm justify-content-center mt-3">
+                            {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                                {% if page_num %}
+                                    <li class="page-item {% if pagination.page == page_num %}active{% endif %}">
+                                        <a class="page-link" href="{{ url_for(request.endpoint, page=page_num, q=search_query, d=date_query) }}">
+                                            {{ page_num }}
+                                        </a>
+                                    </li>
+                                {% else %}
+                                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </nav>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+[
+  {
+    "region": "I REGION - TARAPACÁ",
+    "provincias": [
+      { "nombre": "EL TAMARUGAL", "comunas": ["CAMIÑA", "COLCHANE", "HUARA", "PICA", "POZO ALMONTE"] },
+      { "nombre": "IQUIQUE", "comunas": ["ALTO HOSPICIO", "IQUIQUE"] }
+    ]
+  },
+  {
+    "region": "II REGION - ANTOFAGASTA",
+    "provincias": [
+      { "nombre": "ANTOFAGASTA", "comunas": ["ANTOFAGASTA", "MEJILLONES", "SIERRA GORDA", "TALTAL"] },
+      { "nombre": "EL LOA", "comunas": ["CALAMA", "OLLAGÜE", "SAN PEDRO DE ATACAMA"] },
+      { "nombre": "TOCOPILLA", "comunas": ["MARIA ELENA", "TOCOPILLA"] }
+    ]
+  },
+  {
+    "region": "III REGION - ATACAMA",
+    "provincias": [
+      { "nombre": "CHAÑARAL", "comunas": ["CHAÑARAL", "DIEGO DE ALMAGRO"] },
+      { "nombre": "COPIAPÓ", "comunas": ["CALDERA", "COPIAPÓ", "TIERRA AMARILLA"] },
+      { "nombre": "HUASCO", "comunas": ["ALTO DEL CARMEN", "FREIRINA", "HUASCO", "VALLENAR"] }
+    ]
+  },
+  {
+    "region": "IV REGION - COQUIMBO",
+    "provincias": [
+      { "nombre": "CHOAPA", "comunas": ["CANELA", "ILLAPEL", "LOS VILOS", "SALAMANCA"] },
+      { "nombre": "ELQUI", "comunas": ["LA SERENA", "COQUIMBO", "ANDACOLLO", "LA HIGUERA", "PAIHUANO", "VICUÑA"] },
+      { "nombre": "LIMARÍ", "comunas": ["COMBARBALÁ", "MONTE PATRIA", "OVALLE", "PUNITAQUI", "RÍO HURTADO"] }
+    ]
+  },
+  {
+    "region": "V REGION - VALPARAÍSO",
+    "provincias": [
+      { "nombre": "ISLA DE PASCUA", "comunas": ["ISLA DE PASCUA"] },
+      { "nombre": "LOS ANDES", "comunas": ["LOS ANDES", "CALLE LARGA", "RINCONADA", "SAN ESTEBAN"] },
+      { "nombre": "MARGA MARGA", "comunas": ["LIMACHE", "OLMUÉ", "QUILPUÉ", "VILLA ALEMANA"] },
+      { "nombre": "PETORCA", "comunas": ["LA LIGUA", "CABILDO", "PAPUDO", "PETORCA", "ZAPALLAR"] },
+      { "nombre": "QUILLOTA", "comunas": ["QUILLOTA", "CALERA", "HIJUELAS", "LA CRUZ", "NOGALES"] },
+      { "nombre": "SAN ANTONIO", "comunas": ["SAN ANTONIO", "ALGARROBO", "CARTAGENA", "EL QUISCO", "EL TABO", "SANTO DOMINGO"] },
+      { "nombre": "SAN FELIPE DE ACONCAGUA", "comunas": ["SAN FELIPE", "CATEMU", "LLAY-LLAY", "PANQUEHUE", "PUTAENDO", "SANTA MARÍA"] },
+      { "nombre": "VALPARAÍSO", "comunas": ["CASABLANCA", "CONCÓN", "JUAN FERNÁNDEZ", "PUCHUNCAVÍ", "QUINTERO", "VALPARAÍSO", "VIÑA DEL MAR"] }
+    ]
+  },
+  {
+    "region": "VI REGION - LIBERTADOR GENERAL BERNARDO O'HIGGINS",
+    "provincias": [
+      { "nombre": "CACHAPOAL", "comunas": ["CODEGUA", "COINCO", "COLTAUCO", "DOÑIHUE", "GRANEROS", "LAS CABRAS", "MACHALÍ", "MALLOA", "MOSTAZAL", "OLIVAR", "PEUMO", "PICHIDEGUA", "QUINTA DE TILCOCO", "RANCAGUA", "RENGO", "REQUÍNOA", "SAN VICENTE"] },
+      { "nombre": "CARDENAL CARO", "comunas": ["PICHILEMU", "LA ESTRELLA", "LITUECHE", "MARCHIHUE", "NAVIDAD", "PAREDONES"] },
+      { "nombre": "COLCHAGUA", "comunas": ["CHÉPICA", "CHIMBARONGO", "LOLOL", "NANCAGUA", "PALMILLA", "PERALILLO", "PLACILLA", "PUMANQUE", "SAN FERNANDO", "SANTA CRUZ"] }
+    ]
+  },
+  {
+    "region": "VII REGION - MAULE",
+    "provincias": [
+      { "nombre": "CAUQUENES", "comunas": ["CAUQUENES", "CHANCO", "PELLUHUE"] },
+      { "nombre": "CURICÓ", "comunas": ["CURICÓ", "HUALAÑÉ", "LICANTÉN", "MOLINA", "RAUCO", "ROMERAL", "SAGRADA FAMILIA", "TENO", "VICHUQUÉN"] },
+      { "nombre": "LINARES", "comunas": ["COLBUN", "LINARES", "LONGAVI", "PARRAL", "RETIRO", "SAN JAVIER", "VILLA ALEGRE", "YERBAS BUENAS"] },
+      { "nombre": "TALCA", "comunas": ["CONSTITUCIÓN", "CUREPTO", "EMPEDRADO", "MAULE", "PELARCO", "PENCAHUE", "RÍO CLARO", "SAN CLEMENTE", "SAN RAFAEL", "TALCA"] }
+    ]
+  },
+  {
+    "region": "VIII REGION - BIOBÍO",
+    "provincias": [
+      { "nombre": "ARAUCO", "comunas": ["ARAUCO", "CAÑETE", "CONTULMO", "CURANILAHUE", "LEBU", "LOS ÁLAMOS", "TIRÚA"] },
+      { "nombre": "BIOBÍO", "comunas": ["ALTO BIOBÍO", "ANTUCO", "CABRERO", "LAJA", "LOS ÁNGELES", "MULCHÉN", "NACIMIENTO", "NEGRETE", "QUILACO", "QUILLECO", "SAN ROSENDO", "SANTA BÁRBARA", "TUCAPEL", "YUMBEL"] },
+      { "nombre": "CONCEPCIÓN", "comunas": ["CHIGUAYANTE", "CONCEPCIÓN", "CORONEL", "FLORIDA", "HUALPÉN", "HUALQUI", "LOTA", "PENCO", "SAN PEDRO DE LA PAZ", "SANTA JUANA", "TALCAHUANO", "TOMÉ"] }
+    ]
+  },
+  {
+    "region": "IX REGION - ARAUCANÍA",
+    "provincias": [
+      { "nombre": "CAUTÍN", "comunas": ["CARAHUE", "CHOLCHOL", "CUNCO", "CURARREHUE", "FREIRE", "GALVARINO", "GORBEA", "LAUTARO", "LONCOCHE", "MELIPEUCO", "NUEVA IMPERIAL", "PADRE LAS CASAS", "PERQUENCO", "PITRUFQUÉN", "PUCÓN", "SAAVEDRA", "TEMUCO", "TEODORO SCHMIDT", "TOLTÉN", "VILCÚN", "VILLARRICA"] },
+      { "nombre": "MALLECO", "comunas": ["ANGOL", "COLLIPULLI", "CURACAUTÍN", "ERCILLA", "LONQUIMAY", "LOS SAUCES", "LUMACO", "PURÉN", "RENAICO", "TRAIGUÉN", "VICTORIA"] }
+    ]
+  },
+  {
+    "region": "X REGION - LOS LAGOS",
+    "provincias": [
+      { "nombre": "CHILOÉ", "comunas": ["ANCUD", "CASTRO", "CHONCHI", "CURACO DE VÉLEZ", "DALCAHUE", "PUQUELDÓN", "QUEILÉN", "QUELLÓN", "QUEMCHI", "QUINCHAO"] },
+      { "nombre": "LLANQUIHUE", "comunas": ["CALBUCO", "COCHAMÓ", "FRESIA", "FRUTILLAR", "LLANQUIHUE", "LOS MUERMOS", "MAULLÍN", "PUERTO MONTT", "PUERTO VARAS"] },
+      { "nombre": "OSORNO", "comunas": ["OSORNO", "PUERTO OCTAY", "PURRANQUE", "PUYEHUE", "RIO NEGRO", "SAN JUAN DE LA COSTA", "SAN PABLO"] },
+      { "nombre": "PALENA", "comunas": ["CHAITÉN", "FUTALEUFÚ", "HUALAIHUÉ", "PALENA"] }
+    ]
+  },
+  {
+    "region": "XI REGION - AYSÉN DEL GENERAL CARLOS IBÁÑEZ DEL CAMPO",
+    "provincias": [
+      { "nombre": "AYSÉN", "comunas": ["AYSÉN", "CISNES", "GUAITECAS"] },
+      { "nombre": "CAPITÁN PRAT", "comunas": ["COCHRANE", "O'HIGGINS", "TORTEL"] },
+      { "nombre": "COYHAIQUE", "comunas": ["COYHAIQUE", "LAGO VERDE"] },
+      { "nombre": "GENERAL CARRERA", "comunas": ["CHILE CHICO", "RÍO IBÁÑEZ"] }
+    ]
+  },
+  {
+    "region": "XII REGION - MAGALLANES Y DE LA ANTÁRTICA CHILENA",
+    "provincias": [
+      { "nombre": "ANTÁRTICA CHILENA", "comunas": ["ANTÁRTICA", "CABO DE HORNOS"] },
+      { "nombre": "MAGALLANES", "comunas": ["LAGUNA BLANCA", "PUNTA ARENAS", "RIO VERDE", "SAN GREGORIO"] },
+      { "nombre": "TIERRA DEL FUEGO", "comunas": ["PORVENIR", "PRIMAVERA", "TIMAUKEL"] },
+      { "nombre": "ULTIMA ESPERANZA", "comunas": ["PUERTO NATALES", "TORRES DEL PAINE"] }
+    ]
+  },
+  {
+    "region": "XIII REGION - METROPOLITANA DE SANTIAGO",
+    "provincias": [
+      { "nombre": "CHACABUCO", "comunas": ["COLINA", "LAMPA", "TIL TIL"] },
+      { "nombre": "CORDILLERA", "comunas": ["PUENTE ALTO", "PIRQUE", "SAN JOSE DE MAIPO"] },
+      { "nombre": "MAIPO", "comunas": ["SAN BERNARDO", "BUIN", "CALERA DE TANGO", "PAINE"] },
+      { "nombre": "MELIPILLA", "comunas": ["ALHUÉ", "CURACAVÍ", "MARÍA PINTO", "MELIPILLA", "SAN PEDRO"] },
+      { "nombre": "SANTIAGO", "comunas": ["CERRILLOS", "CERRO NAVIA", "CONCHALÍ", "EL BOSQUE", "ESTACIÓN CENTRAL", "HUECHURABA", "INDEPENDENCIA", "LA CISTERNA", "LA FLORIDA", "LA GRANJA", "LA PINTANA", "LA REINA", "LAS CONDES", "LO BARNECHEA", "LO ESPEJO", "LO PRADO", "MACUL", "MAIPÚ", "ÑUÑOA", "PEDRO AGUIRRE CERDA", "PEÑALOLÉN", "PROVIDENCIA", "PUDAHUEL", "QUILICURA", "QUINTA NORMAL", "RECOLETA", "RENCA", "SAN JOAQUÍN", "SAN MIGUEL", "SAN RAMÓN", "SANTIAGO", "VITACURA"] },
+      { "nombre": "TALAGANTE", "comunas": ["EL MONTE", "ISLA DE MAIPO", "PADRE HURTADO", "PEÑAFLOR", "TALAGANTE"] }
+    ]
+  },
+  {
+    "region": "XIV REGION - LOS RÍOS",
+    "provincias": [
+      { "nombre": "RANCO", "comunas": ["FUTRONO", "LA UNIÓN", "LAGO RANCO", "RÍO BUENO"] },
+      { "nombre": "VALDIVIA", "comunas": ["CORRAL", "LANCO", "LOS LAGOS", "MÁFIL", "MARIQUINA", "PAILLACO", "PANGUIPULLI", "VALDIVIA"] }
+    ]
+  },
+  {
+    "region": "XV REGION - ARICA Y PARINACOTA",
+    "provincias": [
+      { "nombre": "ARICA", "comunas": ["ARICA", "CAMARONES"] },
+      { "nombre": "PARINACOTA", "comunas": ["GENERAL LAGOS", "PUTRE"] }
+    ]
+  },
+  {
+    "region": "XVI REGION - ÑUBLE",
+    "provincias": [
+      { "nombre": "DIGUILLÍN", "comunas": ["BULNES", "CHILLÁN", "CHILLÁN VIEJO", "EL CARMEN", "PEMUCO", "PINTO", "QUILLÓN", "SAN IGNACIO", "YUNGAY"] },
+      { "nombre": "ITATA", "comunas": ["COBQUECURA", "COELEMU", "NINHUE", "PORTEZUELO", "QUIRIHUE", "RÁNQUIL", "TREGUACO"] },
+      { "nombre": "PUNILLA", "comunas": ["COIHUECO", "ÑIQUÉN", "SAN CARLOS", "SAN FABIÁN", "SAN NICOLÁS"] }
+    ]
+  }
+]

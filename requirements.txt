@@ -1,0 +1,7 @@
+flask
+flask-SQLAlchemy
+flask-login
+flask_bcrypt
+pandas
+openpyxl
+faker

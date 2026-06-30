@@ -1,0 +1,444 @@
+{% extends 'base.html' %}
+
+{% block title %}Motos{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <!-- FORM -->
+
+    <div class="col-md-4">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                {% if editando %}
+                    Editar Moto
+                {% else %}
+                    Nueva Moto
+                {% endif %}
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    {% if editando %}
+                        <input type="hidden" name="action" value="editar">
+                        <input type="hidden" name="id" value="{{ editando.id }}">
+                    {% else %}
+                        <input type="hidden" name="action" value="crear">
+                    {% endif %}
+
+                    <div class="mb-2">
+
+                        <label>Patente</label>
+
+                        <input type="text"
+                               name="patente"
+                               class="form-control"
+                               value="{{ editando.patente if editando else '' }}"
+                               {% if editando %}readonly{% endif %}
+                               required>
+
+                    </div>
+
+                    <div class="mb-2">
+
+                        <label>Marca</label> 
+                        <button type="button" class="btn btn-link btn-sm p-0 float-end" data-bs-toggle="modal" data-bs-target="#modalModelo">
+                            + Nuevo Modelo
+                        </button>
+
+                        <select name="marca" 
+                                id="marca_input"
+                                class="form-select" 
+                                required>
+                            <option value="">Seleccione Marca...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+
+                        <label>Modelo</label>
+
+                        <select name="modelo" 
+                                id="modelo_input"
+                                class="form-select" 
+                                disabled
+                                required>
+                            <option value="">Seleccione Modelo...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+
+                        <label>Año</label>
+
+                        <select name="anio" 
+                                id="anio_input"
+                                class="form-select" 
+                                disabled
+                                required>
+                            <option value="">Seleccione Año...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Observaciones</label>
+
+                        <textarea
+                            name="observaciones"
+                            class="form-control"
+                            rows="3">{{ editando.observaciones if editando else '' }}</textarea>
+
+                    </div>
+
+                    <button class="btn btn-success w-100">
+
+                        {% if editando %}
+                            Actualizar
+                        {% else %}
+                            Crear
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TABLA -->
+
+    <div class="col-md-8">
+
+        <div class="card">
+
+            <div class="card-header">
+                Motos Registradas
+            </div>
+
+            <div class="card-body">
+                <!-- Formulario de búsqueda -->
+                <div class="row mb-3">
+                    <div class="col-12 col-md-8 col-lg-6">
+                        <form method="GET" class="d-flex gap-2">
+                            {% if editando %}
+                                <input type="hidden" name="edit" value="{{ editando.id }}">
+                            {% endif %}
+                            <input type="text" name="q" class="form-control form-control-sm" 
+                                placeholder="Buscar por campos relevantes..." 
+                                value="{{ search_query if search_query }}">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Buscar
+                            </button>
+                            {% if search_query %}
+                                <a href="{{ url_for(request.endpoint) }}" class="btn btn-secondary">Limpiar</a>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-responsive table-responsive-top">
+                <table class="table table-bordered table-hover">
+
+                    <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Patente</th>
+                        <th>Vehículo (Marca Mod Año)</th>
+                        <th>Estado</th>
+                        <th>Motorista</th>
+                        <th>Acciones</th>
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for moto in motos %}
+
+                    <tr>
+
+                        <td>{{ moto.id }}</td>
+
+                        <td>{{ moto.patente }}</td>
+
+                        <td>{{ moto.marca }} {{ moto.modelo }} ({{ moto.anio or 'N/A' }})</td>
+
+                        <td>
+                            {% if moto.estado == 'DISPONIBLE' %}
+                                <span class="badge bg-success cursor-pointer" title="Click para cambiar estado">
+                                    {{ moto.estado }} <i class="fas fa-sync-alt ms-1"></i>
+                                </span>
+                            {% elif moto.estado == 'NO DISPONIBLE' %}
+                                <span class="badge bg-warning text-dark cursor-pointer" title="Click para cambiar estado">
+                                    {{ moto.estado }} <i class="fas fa-sync-alt ms-1"></i>
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger cursor-pointer" title="Click para cambiar estado">
+                                    {{ moto.estado }} <i class="fas fa-sync-alt ms-1"></i>
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            {% if moto.motorista %}
+                                {{ moto.motorista.nombre }}
+                            {% else %}
+                                Sin asignar
+                            {% endif %}
+
+                        </td>
+
+                        <td class="text-nowrap">
+                            <div class="d-flex gap-1">
+
+                            <button type="button" class="btn {% if moto.motorista %}btn-secondary disabled{% else %}btn-info{% endif %} btn-sm" 
+                                    onclick="{% if not moto.motorista %}abrirModalEstado({{ moto.id }}, '{{ moto.estado }}', '{{ moto.patente }}'){% endif %}"
+                                    {% if moto.motorista %}title="Moto asignada a {{ moto.motorista.nombre }}. Desvincúlela para cambiar su estado."{% endif %}>
+                                Estado
+                            </button>
+
+                            <a href="{{ url_for('routes.motos', edit=moto.id, q=search_query) }}"
+                               class="btn btn-warning btn-sm">
+
+                                Editar
+
+                            </a>
+
+                            <a href="{{ url_for('routes.eliminar_moto', id=moto.id, q=search_query) }}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar moto?')">
+
+                                Eliminar
+
+                            </a>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+                </div>
+
+                <!-- Controles de Paginación -->
+                <nav aria-label="Navegación de tabla">
+                    <ul class="pagination pagination-sm justify-content-center mt-3">
+                        {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                            {% if page_num %}
+                                <li class="page-item {% if pagination.page == page_num %}active{% endif %}">
+                                    <a class="page-link" href="{{ url_for(request.endpoint, page=page_num, q=search_query) }}">
+                                        {{ page_num }}
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </nav>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Modal para crear Marca/Modelo -->
+<div class="modal fade" id="modalModelo" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Registrar Nueva Marca/Modelo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+            <label>Nombre Marca</label>
+            <input type="text" id="new_marca" class="form-control" placeholder="Ej: Honda">
+        </div>
+        <div class="mb-3">
+            <label>Nombre Modelo</label>
+            <input type="text" id="new_modelo" class="form-control" placeholder="Ej: CB500X">
+        </div>
+        <div class="mb-3">
+            <label>Año Inicial</label>
+            <input type="number" id="new_anio" class="form-control" placeholder="2024" min="1980" max="2026">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-primary" onclick="guardarNuevoModelo()">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para cambiar Estado -->
+<div class="modal fade" id="modalEstado" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <form id="formCambiarEstado" method="POST">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="tituloModalEstado">Estado:</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+                <label class="form-label">Seleccione nuevo estado</label>
+                <select name="nuevo_estado" id="select_nuevo_estado" class="form-select">
+                    <option value="DISPONIBLE">DISPONIBLE</option>
+                    <option value="NO DISPONIBLE">NO DISPONIBLE</option>
+                    <option value="MANTENCION">MANTENCION</option>
+                    <option value="FUERA DE SERVICIO">FUERA DE SERVICIO</option>
+                </select>
+            </div>
+            <p class="text-muted small">Cambiar el estado no afecta las asignaciones actuales.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary w-100">Actualizar</button>
+          </div>
+        </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const marcaInput = document.getElementById('marca_input');
+const modeloInput = document.getElementById('modelo_input');
+const anioInput = document.getElementById('anio_input');
+
+let marcasData = [];
+const currentEdit = {
+    marca: "{{ editando.marca if editando else '' }}",
+    modelo: "{{ editando.modelo if editando else '' }}",
+    anio: "{{ editando.anio if editando else '' }}"
+};
+
+// 1. Cargar Marcas al iniciar
+fetch('/api/marcas')
+    .then(res => res.json())
+    .then(data => {
+        marcasData = data;
+        data.forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m.nombre;
+            opt.textContent = m.nombre;
+            if (m.nombre === currentEdit.marca) opt.selected = true;
+            marcaInput.appendChild(opt);
+        });
+        if (currentEdit.marca) marcaInput.dispatchEvent(new Event('change'));
+    });
+
+// 2. Lógica de cascada: Marca -> Modelo
+marcaInput.addEventListener('change', function() {
+    const marcaVal = this.value;
+    const marcaObj = marcasData.find(m => m.nombre === marcaVal);
+    
+    modeloInput.innerHTML = '<option value="">Seleccione Modelo...</option>';
+    modeloInput.disabled = true;
+    
+    anioInput.innerHTML = '<option value="">Seleccione Año...</option>';
+    anioInput.disabled = true;
+
+    if (marcaObj) {
+        fetch(`/api/modelos?marca_id=${marcaObj.id}`)
+            .then(res => res.json())
+            .then(data => {
+                data.forEach(mod => {
+                    const opt = document.createElement('option');
+                    opt.value = mod.nombre;
+                    opt.textContent = mod.nombre;
+                    if (mod.nombre === currentEdit.modelo) opt.selected = true;
+                    modeloInput.appendChild(opt);
+                });
+                modeloInput.disabled = false;
+                if (currentEdit.modelo) modeloInput.dispatchEvent(new Event('change'));
+            });
+    }
+});
+
+// 3. Desbloquear Año al seleccionar modelo
+modeloInput.addEventListener('change', function() {
+    const marcaVal = marcaInput.value;
+    const modeloVal = this.value;
+    const marcaObj = marcasData.find(m => m.nombre === marcaVal);
+    
+    anioInput.innerHTML = '<option value="">Seleccione Año...</option>';
+    anioInput.disabled = true;
+
+    if (marcaObj) {
+        fetch(`/api/modelos?marca_id=${marcaObj.id}`)
+            .then(res => res.json())
+            .then(modelos => {
+                const modObj = modelos.find(m => m.nombre === modeloVal);
+                if (modObj && modObj.anios) {
+                    modObj.anios.forEach(a => {
+                        const opt = document.createElement('option');
+                        opt.value = a;
+                        opt.textContent = a;
+                        if (a.toString() === currentEdit.anio.toString()) opt.selected = true;
+                        anioInput.appendChild(opt);
+                    });
+                    anioInput.disabled = false;
+                }
+            });
+    }
+});
+
+// 4. Guardar vía Modal
+function guardarNuevoModelo() {
+    const m = document.getElementById('new_marca').value;
+    const mod = document.getElementById('new_modelo').value;
+    const a = document.getElementById('new_anio').value;
+
+    fetch('/api/modelos/nuevo', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({marca: m, modelo: mod, anio: a})
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success) {
+            alert("Modelo registrado. Refresque o seleccione la marca para ver el cambio.");
+            location.reload();
+        }
+    });
+}
+
+// Función para abrir el modal de estado
+function abrirModalEstado(id, estadoActual, patente) {
+    const modal = new bootstrap.Modal(document.getElementById('modalEstado'));
+    const form = document.getElementById('formCambiarEstado');
+    const selectEstado = document.getElementById('select_nuevo_estado');
+    
+    document.getElementById('tituloModalEstado').textContent = 'Estado: ' + patente;
+    selectEstado.value = estadoActual;
+    form.action = `/motos/${id}/estado?q={{ search_query }}`;
+    
+    modal.show();
+}
+</script>
+
+<style>
+.cursor-pointer { cursor: pointer; }
+</style>
+{% endblock %}

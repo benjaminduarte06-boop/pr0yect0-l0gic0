@@ -1,0 +1,325 @@
+{% extends 'base.html' %}
+
+{% block title %}Farmacias{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <!-- FORM -->
+
+    <div class="col-md-4">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                {% if editando %}
+                    Editar Farmacia
+                {% else %}
+                    Nueva Farmacia
+                {% endif %}
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    {% if editando %}
+                        <input type="hidden" name="action" value="editar">
+                        <input type="hidden" name="id" value="{{ editando.id }}">
+                    {% else %}
+                        <input type="hidden" name="action" value="crear">
+                    {% endif %}
+
+                    <div class="mb-2">
+                        <label>Nombre</label>
+                        <input type="text"
+                               name="nombre"
+                               class="form-control"
+                               value="Cruz Verde"
+                               readonly
+                               required
+                               style="background-color: #e0e0e0; color: #555555;">
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-2">
+                        <label>Región</label>
+                        <select name="region_direccion" id="region_select" class="form-select" required>
+                            <option value="">Seleccione Región...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Provincia</label>
+                        <select name="provincia_direccion" id="provincia_select" class="form-select" disabled required>
+                            <option value="">Seleccione Provincia...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Comuna</label>
+                        <select name="comuna_direccion" id="comuna_select" class="form-select" disabled required>
+                            <option value="">Seleccione Comuna...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Calle y N°</label>
+                        <input type="text"
+                               name="calle_num_direccion"
+                               id="calle_input"
+                               class="form-control"
+                               value="{{ editando.calle_num_direccion if editando else '' }}"
+                               disabled
+                               required>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Teléfono</label>
+                        <input type="text"
+                               name="telefono"
+                               class="form-control"
+                               value="{{ editando.telefono if editando else '' }}"
+                               required>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Horario / Turno</label>
+                        <input type="text"
+                               name="horario"
+                               class="form-control"
+                               value="{{ editando.horario if editando else '' }}"
+                               placeholder="Ej: 08:00 - 16:00"
+                               required>
+                    </div>
+
+                    {% if editando %}
+
+                    <div class="form-check mb-3" style="display: none;">
+
+                        <input type="checkbox"
+                               name="activo"
+                               class="form-check-input"
+                               {% if editando.activa %}checked{% endif %}
+                               >
+
+                        <label class="form-check-label">
+                            Activa
+                        </label>
+
+                    </div>
+
+                    {% endif %}
+
+                    <button class="btn btn-success w-100">
+                        Guardar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="col-md-8">
+
+        <div class="card">
+
+            <div class="card-header">
+                Farmacias
+            </div>
+
+            <div class="card-body">
+                <!-- Formulario de búsqueda -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <form method="GET" class="d-flex gap-2">
+                            {% if editando %}
+                                <input type="hidden" name="edit" value="{{ editando.id }}">
+                            {% endif %}
+                            <input type="text" name="q" class="form-control" 
+                                placeholder="Dirección, Comuna o Nombre..." 
+                                value="{{ search_query if search_query }}">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Buscar
+                            </button>
+                            {% if search_query %}
+                                <a href="{{ url_for(request.endpoint) }}" class="btn btn-secondary">Limpiar</a>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+
+                <table class="table table-bordered table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Dirección</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for f in farmacias %}
+
+                        <tr>
+
+                            <td>{{ f.id }}</td>
+                            <td>{{ f.nombre }}</td>
+                            <td>
+                                {{ f.calle_num_direccion }},
+                                {{ f.comuna_direccion }}
+                            </td>
+
+
+                            <td>
+
+                                <a href="{{ url_for('routes.farmacias', edit=f.id, q=search_query) }}"
+                                   class="btn btn-warning btn-sm">
+                                    Editar
+                                </a>
+
+                                <a href="{{ url_for('routes.eliminar_farmacia', id=f.id, q=search_query) }}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('¿Eliminar farmacia?')">
+                                    Eliminar
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                <!-- Controles de Paginación -->
+                <nav aria-label="Navegación de tabla">
+                    <ul class="pagination pagination-sm justify-content-center mt-3">
+                        {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                            {% if page_num %}
+                                <li class="page-item {% if pagination.page == page_num %}active{% endif %}">
+                                    <a class="page-link" href="{{ url_for(request.endpoint, page=page_num, q=search_query) }}">
+                                        {{ page_num }}
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </nav>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const regionSelect = document.getElementById('region_select');
+const provinciaSelect = document.getElementById('provincia_select');
+const comunaSelect = document.getElementById('comuna_select');
+const calleInput = document.getElementById('calle_input');
+
+let chileData = [];
+const currentLoc = {
+    region: "{{ editando.region_direccion if editando else '' }}",
+    provincia: "{{ editando.provincia_direccion if editando else '' }}",
+    comuna: "{{ editando.comuna_direccion if editando else '' }}",
+    calle: "{{ editando.calle_num_direccion if editando else '' }}"
+};
+
+// 1. Cargar datos geográficos
+fetch('/api/chile-data')
+    .then(res => res.json())
+    .then(data => {
+        chileData = data;
+        data.forEach(r => {
+            const opt = document.createElement('option');
+            opt.value = r.region;
+            opt.textContent = r.region;
+            if(r.region === currentLoc.region) opt.selected = true;
+            regionSelect.appendChild(opt);
+        });
+        if(currentLoc.region) regionSelect.dispatchEvent(new Event('change'));
+    });
+
+// 2. Flujo: Región -> Provincia
+regionSelect.addEventListener('change', function() {
+    const reg = chileData.find(r => r.region === this.value);
+    provinciaSelect.innerHTML = '<option value="">Seleccione Provincia...</option>';
+    comunaSelect.innerHTML = '<option value="">Seleccione Comuna...</option>';
+    provinciaSelect.disabled = true;
+    comunaSelect.disabled = true;
+    calleInput.disabled = true;
+
+    if(reg) {
+        reg.provincias.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.nombre;
+            opt.textContent = p.nombre;
+            if(p.nombre === currentLoc.provincia) opt.selected = true;
+            provinciaSelect.appendChild(opt);
+        });
+        provinciaSelect.disabled = false;
+        if(currentLoc.provincia) provinciaSelect.dispatchEvent(new Event('change'));
+    }
+});
+
+// 3. Flujo: Provincia -> Comuna
+provinciaSelect.addEventListener('change', function() {
+    const reg = chileData.find(r => r.region === regionSelect.value);
+    const prov = reg ? reg.provincias.find(p => p.nombre === this.value) : null;
+    
+    comunaSelect.innerHTML = '<option value="">Seleccione Comuna...</option>';
+    comunaSelect.disabled = true;
+    calleInput.disabled = true;
+
+    if(prov) {
+        prov.comunas.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c;
+            opt.textContent = c;
+            if(c === currentLoc.comuna) opt.selected = true;
+            comunaSelect.appendChild(opt);
+        });
+        comunaSelect.disabled = false;
+        if(currentLoc.comuna) comunaSelect.dispatchEvent(new Event('change'));
+    }
+});
+
+// 4. Flujo: Comuna -> Calle (Manual)
+comunaSelect.addEventListener('change', function() {
+    if(this.value) {
+        calleInput.disabled = false;
+    } else {
+        calleInput.disabled = true;
+        calleInput.value = '';
+    }
+});
+
+// Manejo de estado inicial para edición
+window.addEventListener('load', () => {
+    if ("{{ editando.id if editando else '' }}") {
+        if (currentLoc.comuna) calleInput.disabled = false;
+    }
+});
+</script>
+
+{% endblock %}

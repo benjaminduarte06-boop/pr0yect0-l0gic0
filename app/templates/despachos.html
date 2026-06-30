@@ -1,0 +1,287 @@
+{% extends 'base.html' %}
+
+{% block title %}Despachos{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card">
+
+            <div class="card-header">
+                Nuevo Despacho
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    <input type="hidden" name="action" value="crear">
+
+                    <div class="mb-2">
+                        <label>Farmacia</label>
+
+                        <select name="farmacia_id" class="form-select searchable-select" required>
+
+                            {% for f in farmacias %}
+                                <option value="{{ f.id }}">
+                                    {{ f.calle_num_direccion }} ({{ f.comuna_direccion }})
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Prioridad</label>
+                        <select name="prioridad" class="form-select">
+                            <option value="BAJA">Baja</option>
+                            <option value="NORMAL" selected>Normal</option>
+                            <option value="ALTA">Alta</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-7 mb-2">
+                            <label>Tipo de Carga</label>
+                            <select name="tipo_carga" class="form-select">
+                                <option value="GENERAL">General</option>
+                                <option value="REFRIGERADO">Refrigerado</option>
+                                <option value="FRAGIL">Frágil</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5 mb-2">
+                            <label>Bultos</label>
+                            <input type="number" name="cantidad_bultos" class="form-control" value="1" min="1">
+                        </div>
+                    </div>
+
+                    <div class="form-check mb-2">
+
+                        <input type="checkbox"
+                               name="requiere_receta"
+                               class="form-check-input">
+
+                        <label class="form-check-label">
+                            Requiere receta
+                        </label>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Observaciones</label>
+
+                        <textarea name="observaciones"
+                                  class="form-control"
+                                  rows="3"></textarea>
+                    </div>
+
+                    <button class="btn btn-primary w-100">
+                        Crear despacho
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-8">
+
+        <div class="card">
+
+            <div class="card-header">
+                Despachos
+            </div>
+
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-12 col-md-8 col-lg-6">
+                        <form method="GET" class="d-flex gap-2">
+                            <input type="text" name="q" class="form-control form-control-sm" 
+                                placeholder="Dirección, ID, Estado u Obs..." 
+                                value="{{ search_query if search_query }}">
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                <i class="fas fa-search"></i> Buscar
+                            </button>
+                            {% if search_query %}
+                                <a href="{{ url_for(request.endpoint) }}" class="btn btn-secondary btn-sm">Limpiar</a>
+                            {% endif %}
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-responsive table-responsive-top">
+                <table class="table table-bordered table-hover">
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Farmacia</th>
+                            <th>Motorista</th>
+                            <th>Estado</th>
+                            <th>Prioridad</th>
+                            <th>Receta</th>
+                            <th>Fechas</th>
+                            <th>Obs.</th>
+                            <th>Acciones</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for d in despachos %}
+
+                        <tr>
+
+                            <td>{{ d.id }}</td>
+
+                            <td>
+                                <small class="text-muted">De:</small> {{ d.farmacia.calle_num_direccion }}
+                                {% if d.tipo_movimiento == 'TRASLADO' %}
+                                    <br><small class="text-muted">A:</small> {{ d.farmacia_destino.nombre }}
+                                {% endif %}
+                                <br><span class="badge bg-light text-dark">{{ d.tipo_movimiento }}</span>
+                                {% if d.despacho_original_id %}
+                                    <br><small class="text-info">Ref ID: {{ d.despacho_original_id }}</small>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if d.motorista %}
+                                    {{ d.motorista.nombre }}
+                                {% else %}
+                                    Sin asignar
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                {% if d.estado == 'PENDIENTE' %}
+                                    <span class="badge bg-secondary">{{ d.estado }}</span>
+                                {% elif d.estado == 'ASIGNADO' %}
+                                    <span class="badge bg-primary">{{ d.estado }}</span>
+                                {% elif d.estado == 'EN CAMINO' %}
+                                    <span class="badge bg-info text-dark">{{ d.estado }}</span>
+                                {% elif d.estado == 'ENTREGADO' %}
+                                    <span class="badge bg-success">{{ d.estado }}</span>
+                                {% elif d.estado == 'ANULADO' %}
+                                    <span class="badge bg-danger">{{ d.estado }}</span>
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>{{ d.prioridad }}</td>
+
+
+                            <td>
+                                {% if d.requiere_receta %}
+                                    Sí
+                                {% else %}
+                                    No
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                Creado: {{ d.fecha_creacion }}<br>
+
+                                {% if d.fecha_asignacion %}
+                                    Asignado: {{ d.fecha_asignacion }}<br>
+                                {% endif %}
+
+                                {% if d.fecha_entrega %}
+                                    Entregado: {{ d.fecha_entrega }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ d.observaciones }}
+                            </td>
+                            <td class="text-nowrap">
+
+                                {% if d.estado != 'ANULADO' %}
+                                    <form method="POST">
+
+                                        <input type="hidden" name="action" value="estado">
+                                        <input type="hidden" name="id" value="{{ d.id }}">
+
+                                        <select name="estado" class="form-select form-select-sm mb-1">
+                                            <option {% if d.estado == 'PENDIENTE' %}selected{% endif %}>PENDIENTE</option>
+                                            <option {% if d.estado == 'EN CAMINO' %}selected{% endif %}>EN CAMINO</option>
+                                            <option {% if d.estado == 'ENTREGADO' %}selected{% endif %}>ENTREGADO</option>
+                                            <option {% if d.estado == 'ANULADO' %}selected{% endif %}>ANULADO</option>
+                                        </select>
+
+                                        <button class="btn btn-sm btn-warning w-100">
+                                            Cambiar estado
+                                        </button>
+
+                                    </form>
+
+                                    {% if d.estado != 'ENTREGADO' %}
+                                        <a href="{{ url_for('routes.eliminar_despacho', id=d.id) }}"
+                                        class="btn btn-sm btn-outline-danger w-100 mt-2"
+                                        onclick="return confirm('¿Está seguro de que desea anular este despacho? Esta acción no se puede deshacer.')">
+                                            Anular
+                                        </a>
+                                    {% endif %}
+                                {% endif %}
+
+                                {% if d.estado == 'ANULADO' %}
+                                    <form action="{{ url_for('routes.generar_reenvio', id=d.id) }}" method="POST" class="mt-2">
+                                        <button type="submit" class="btn btn-sm btn-info w-100" onclick="return confirm('¿Generar un reenvío para esta orden?')">
+                                            Reenviar
+                                        </button>
+                                    </form>
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+                </div>
+
+                <nav aria-label="Navegación de tabla">
+                    <ul class="pagination pagination-sm justify-content-center mt-3">
+                        {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                            {% if page_num %}
+                                <li class="page-item {% if pagination.page == page_num %}active{% endif %}">
+                                    <a class="page-link" href="{{ url_for(request.endpoint, page=page_num, q=search_query) }}">
+                                        {{ page_num }}
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </nav>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleDestino(val) {
+    const div = document.getElementById('div_destino');
+    div.style.display = (val === 'TRASLADO') ? 'block' : 'none';
+}
+</script>
+
+{% endblock %}
